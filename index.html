@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Hábitat Espacial</title>
+    <link rel="stylesheet" href="styles.css"> </head>
+<body>
+
+    <div id="login-screen" class="screen active">
+        <h1>Misión: Hábitat en Marte</h1>
+        <form id="login-form">
+            <input type="text" placeholder="Usuario" required>
+            <input type="password" placeholder="Contraseña" required>
+            <button type="submit">Iniciar Misión</button>
+        </form>
+    </div>
+
+    <div id="levels-screen" class="screen">
+        <h1>Selecciona tu Zona de Operaciones</h1>
+        <div class="level-container">
+
+            <div class="level-card" onclick="goToConstruction('tierra-marte')">
+                <h2>🌎 Tierra → Marte</h2>
+                <p>Simulación de ensamblaje inicial.</p>
+                <div class="progress-bar">Progreso: 0%</div>
+            </div>
+
+            <div class="level-card" onclick="goToConstruction('marte-base')">
+                <h2>🔴 Marte: Base Principal</h2>
+                <p>Construcción del domo central.</p>
+                <div class="progress-bar">Progreso: 50%</div>
+            </div>
+
+            <div class="level-card" onclick="goToConstruction('espacio-central')">
+                <h2>🛰️ Comunicación Marte ↔ Satélite Espacial</h2>
+                <p>Simulación de enlace y transmisión entre la base en Marte y un satélite espacial.</p>
+                <div class="progress-bar">Progreso: 100% (Completado)</div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="construction-screen" class="screen">
+        <h1 id="construction-title"></h1>
+        <button onclick="goToLevels()" class="back-button">← Volver a Niveles</button>
+
+        <div class="ui-bar left">
+            <button class="inventory-item-button" id="add-cube-btn">Cubo</button>
+            <button id="view-mode-btn" class="view-mode-button">Vista</button>
+            <button id="edit-mode-btn" class="edit-mode-button">Editar</button>
+
+            <div id="object-info">
+                <h3>Detalles del Objeto</h3>
+                <p>Selecciona un objeto del inventario para ver sus detalles.</p>
+            </div>
+        </div>
+
+        <div id="habitat-area">
+            <div id="isometric-plane" class="isometric-grid">
+                </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script> </body>
+</html>
